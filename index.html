@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Ultra TTS</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 22px; line-height: 1.6; margin: 0; padding: 24px;
+    max-width: 720px; margin-inline: auto;
+    background: #ffffff; color: #111111;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { background: #111111; color: #f2f2f2; }
+    .card { background: #1d1d1d; border-color: #3a3a3a; }
+    .pay { background: #ffd60a; color: #000000; }
+  }
+  h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 1.35rem; margin: 32px 0 8px; }
+  p { margin: 0 0 16px; }
+  .lead { font-size: 1.15rem; }
+  .card {
+    border: 2px solid #d0d0d0; border-radius: 16px; padding: 20px; margin: 24px 0;
+    background: #fafafa;
+  }
+  .pay {
+    display: block; text-align: center; text-decoration: none;
+    background: #111111; color: #ffffff;
+    font-size: 1.3rem; font-weight: 700; padding: 20px 24px;
+    border-radius: 14px; margin: 8px 0 12px;
+  }
+  .pay:focus, .copy:focus { outline: 4px solid #1a73e8; outline-offset: 3px; }
+  .upi {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 1.35rem; font-weight: 700; word-break: break-all;
+    padding: 8px 0;
+  }
+  .copy {
+    font-size: 1.05rem; padding: 14px 20px; border-radius: 12px;
+    border: 2px solid currentColor; background: transparent; color: inherit;
+    font-weight: 700; cursor: pointer; margin-top: 8px;
+  }
+  .note { font-size: 1rem; opacity: 0.85; }
+  ul { padding-inline-start: 1.2em; }
+  li { margin-bottom: 10px; }
+  footer { margin-top: 40px; font-size: 1rem; opacity: 0.8; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Support Ultra TTS</h1>
+  <p class="lead">Ultra TTS is free, and it will stay free.</p>
+
+  <p>To publish Ultra TTS on Google Play, we have to pay a one-time developer
+  registration fee of about Rs 2,500. If Ultra TTS helps you every day, you can
+  contribute any amount you like. Every rupee goes to that fee. Nothing in the
+  app is locked behind a payment, and nothing will be.</p>
+
+  <div class="card">
+    <h2>Pay with any UPI app</h2>
+    <p>Tap the button, or copy the UPI ID and pay from PhonePe, Google Pay,
+    Paytm or any other UPI app.</p>
+
+    <a class="pay" href="upi://pay?pa=9234007241%40fam&amp;pn=Anurag%20Anant&amp;cu=INR&amp;tn=Support%20Ultra%20TTS">Open UPI app to pay</a>
+
+    <p class="upi" id="upi">9234007241@fam</p>
+    <button class="copy" type="button" id="copy">Copy UPI ID</button>
+    <p class="note" id="status" role="status" aria-live="polite"></p>
+
+    <p class="note">If the button does not open your UPI app, open the app
+    yourself, choose Pay to UPI ID, and paste the ID above.</p>
+  </div>
+
+  <h2>Thank you</h2>
+  <ul>
+    <li>Every contribution, small or large, is appreciated.</li>
+    <li>Your name will not be published anywhere.</li>
+    <li>This page exists only to cover the Play Store fee.</li>
+  </ul>
+
+  <footer>
+    <p>Ultra TTS is made by Anurag Anant, Tech Learning for Blind.</p>
+  </footer>
+</main>
+<script>
+  (function () {
+    var id = "9234007241@fam";
+    var btn = document.getElementById("copy");
+    var status = document.getElementById("status");
+    btn.addEventListener("click", function () {
+      function done() { status.textContent = "UPI ID copied."; }
+      function fail() { status.textContent = "Could not copy. The UPI ID is " + id; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(id).then(done, fail);
+      } else {
+        try {
+          var t = document.createElement("textarea");
+          t.value = id; document.body.appendChild(t); t.select();
+          document.execCommand("copy"); document.body.removeChild(t); done();
+        } catch (e) { fail(); }
+      }
+    });
+  })();
+</script>
+</body>
+</html>
