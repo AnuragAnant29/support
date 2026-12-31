@@ -65,7 +65,7 @@
     <p>Tap the button, or copy the UPI ID and pay from PhonePe, Google Pay,
     Paytm or any other UPI app.</p>
 
-    <a class="pay" href="upi://pay?pa=anuraganant%40pnb&amp;pn=Anurag%20Anant&amp;cu=INR&amp;tn=Support%20Ultra%20TTS">Open UPI app to pay</a>
+    <a class="pay" id="pay" href="upi://pay?pa=thakuranishkumar21%40okaxis&amp;cu=INR&amp;tn=Support%20Ultra%20TTS">Open UPI app to pay</a>
 
     <p class="upi" id="upi">thakuranishkumar21@okaxis</p>
     <button class="copy" type="button" id="copy">Copy UPI ID</button>
@@ -101,6 +101,11 @@
 <script>
   (function () {
     var id = "thakuranishkumar21@okaxis";
+    var upiEl = document.getElementById("upi");
+    var payEl = document.getElementById("pay");
+    upiEl.textContent = id;
+    payEl.href = "upi://pay?pa=" + encodeURIComponent(id) +
+                 "&cu=INR&tn=" + encodeURIComponent("Support Ultra TTS");
     var btn = document.getElementById("copy");
     var status = document.getElementById("status");
     btn.addEventListener("click", function () {
